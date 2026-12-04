@@ -45,7 +45,7 @@ export function Account() {
         {c.steps.map((st, i) => {
           const status = statusOf(i);
           return (
-            <li key={st.title} className={`${s.step} ${s[status]}`}>
+            <li key={st.title} className={`${s.step} ${s[status]} ${stopped && status === 'todo' ? s.muted : ''}`}>
               <span className={s.rail} aria-hidden="true">
                 <span className={s.circle}>
                   {status === 'done' ? <Check size={14} strokeWidth={3} /> : status === 'failed' ? '!' : i + 1}
