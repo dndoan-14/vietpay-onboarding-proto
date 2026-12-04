@@ -1,3 +1,5 @@
+import { seed } from '../lib/seed';
+
 export const vi = {
   app: {
     wordmark: 'vietpay',
@@ -96,6 +98,7 @@ export const vi = {
     manualTitle: 'Nhập thông tin giấy phép',
     manualSubtitle: 'Nhập đúng như trên giấy chứng nhận. Chạm vào dòng để nhập.',
     fromPaper: 'Từ giấy',
+    flagReason: seed.ocrResult.address.reason as string,
     reviewed: 'Đã xem',
     keep: 'Đúng, giữ nguyên',
     empty: 'Chạm để nhập',
@@ -181,6 +184,8 @@ export const vi = {
 
   home: {
     greeting: (name: string) => `Chào ${name}`,
+    shortName: seed.merchant.shortName as string,
+    expectedDate: seed.expectedResultDate as string,
     sheet: {
       title: 'Đã nộp hồ sơ',
       expectedLead: 'Dự kiến có kết quả ',
@@ -216,6 +221,8 @@ export const vi = {
     jumps: { hub: 'Hub', capture: 'Capture', confirm: 'Confirm', account: 'Account', review: 'Review', home: 'Home' },
     legend: 'Prototype · dữ liệu giả · Daniel Doan',
     mobileHint: 'Nhấn giữ chữ vietpay để mở bảng này',
+    language: 'Ngôn ngữ',
+    langs: { vi: 'Tiếng Việt', en: 'English' },
   },
 };
 

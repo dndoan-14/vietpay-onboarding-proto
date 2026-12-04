@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { copy } from '../copy';
+import { categoryLabel, copy } from '../copy';
 import { Button, Nav, Screen, Title } from '../components/ui';
 import { Archive, Bank, Check, User } from '../components/Icons';
 import { seed } from '../lib/seed';
@@ -34,7 +34,7 @@ export function Review() {
     }, SUBMIT_MS);
   };
 
-  const storeSub = [fields.regNumber, fields.category].filter(Boolean).join(' · ');
+  const storeSub = [fields.regNumber, fields.category && categoryLabel(fields.category)].filter(Boolean).join(' · ');
 
   return (
     <Screen grey label={c.title}>

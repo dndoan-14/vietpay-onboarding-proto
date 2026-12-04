@@ -7,7 +7,6 @@ import { RewardFly } from '../components/RewardFly';
 import { Sheet } from '../components/Sheet';
 import { Button, Header, PointsChip, RewardPill, Screen } from '../components/ui';
 import { Bank, Bell, Check, Grid, Home as HomeIcon, Pos, Speaker } from '../components/Icons';
-import { seed } from '../lib/seed';
 import { useRewardMoment } from '../lib/useRewardMoment';
 import { useStore, type TaskId } from '../store';
 import s from './Home.module.css';
@@ -40,7 +39,7 @@ export function Home() {
 
   const steps: { key: keyof typeof r.steps; state: StepState; sub: string }[] = [
     { key: 'submitted', state: 'done', sub: r.steps.submitted.sub },
-    { key: 'reviewing', state: 'now', sub: r.steps.reviewing.sub(seed.expectedResultDate) },
+    { key: 'reviewing', state: 'now', sub: r.steps.reviewing.sub(c.expectedDate) },
     { key: 'qr', state: 'todo', sub: r.steps.qr.sub },
     { key: 'firstPay', state: 'locked', sub: r.steps.firstPay.sub },
   ];
@@ -48,7 +47,7 @@ export function Home() {
 
   return (
     <>
-      <Screen grey label={c.greeting(seed.merchant.shortName)}>
+      <Screen grey label={c.greeting(c.shortName)}>
         <Header
           avatar={false}
           chip={
@@ -57,7 +56,7 @@ export function Home() {
             </motion.span>
           }
         />
-        <h1 className={s.greeting}>{c.greeting(seed.merchant.shortName)}</h1>
+        <h1 className={s.greeting}>{c.greeting(c.shortName)}</h1>
 
         <section className={s.card} aria-labelledby="roadmap-title">
           <div className={s.cardHead}>
@@ -167,7 +166,7 @@ export function Home() {
         <h2 className={s.sheetTitle}>{c.sheet.title}</h2>
         <p className={s.expected}>
           {c.sheet.expectedLead}
-          <strong>{seed.expectedResultDate}</strong>
+          <strong>{c.expectedDate}</strong>
           {c.sheet.expectedEnd}
         </p>
         <ul className={s.sheetRows}>

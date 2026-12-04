@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { motion } from 'framer-motion';
-import { copy } from '../copy';
+import { categoryLabel, categoryValues, copy } from '../copy';
 import { Sheet } from '../components/Sheet';
 import { Button, Nav, Screen, Title } from '../components/ui';
 import { Check, ChevronRight, Pen } from '../components/Icons';
@@ -129,7 +129,7 @@ export function Confirm({ manual = false }: { manual?: boolean }) {
     const labelRow = (
       <span className={s.labelRow}>
         <span className={s.label}>{label}</span>
-        {isFlag ? <span className={s.flagText}>{seed.ocrResult.address.reason}</span> : tag(field)}
+        {isFlag ? <span className={s.flagText}>{c.flagReason}</span> : tag(field)}
       </span>
     );
 
@@ -193,7 +193,7 @@ export function Confirm({ manual = false }: { manual?: boolean }) {
             className={s.rowBtn}
             onClick={() => startEdit(field)}
             aria-describedby={err ? errId : undefined}
-            aria-label={isFlag ? `${label}: ${fields[field]}. ${seed.ocrResult.address.reason}` : undefined}
+            aria-label={isFlag ? `${label}: ${fields[field]}. ${c.flagReason}` : undefined}
           >
             {labelRow}
             <span className={s.valueRow}>
@@ -238,7 +238,7 @@ export function Confirm({ manual = false }: { manual?: boolean }) {
               <span className={s.labelRow}>
                 <span className={s.label}>{c.labels.category}</span>
               </span>
-              <span className={fields.category ? s.value : s.placeholder}>{fields.category || c.emptyPick}</span>
+              <span className={fields.category ? s.value : s.placeholder}>{fields.category ? categoryLabel(fields.category) : c.emptyPick}</span>
             </span>
             <ChevronRight size={20} className={s.chev} />
           </button>
@@ -256,8 +256,8 @@ export function Confirm({ manual = false }: { manual?: boolean }) {
 
       <Sheet open={catOpen} onClose={() => setCatOpen(false)} title={c.categorySheetTitle}>
         <ul className={s.options} role="listbox" aria-label={c.categorySheetTitle}>
-          {c.categories.map((opt) => {
-            const selected = fields.category === opt;
+          {c.categories.map((opt, i) => {
+            const selected = fields.category === categoryValues[i];
             return (
               <li key={opt}>
                 <button
@@ -265,7 +265,7 @@ export function Confirm({ manual = false }: { manual?: boolean }) {
                   role="option"
                   aria-selected={selected}
                   onClick={() => {
-                    dispatch({ type: 'SET_FIELD', field: 'category', value: opt });
+                    dispatch({ type: 'SET_FIELD', field: 'category', value: categoryValues[i] });
                     setError('category', undefined);
                     setCatOpen(false);
                   }}

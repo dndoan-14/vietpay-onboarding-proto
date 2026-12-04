@@ -25,6 +25,7 @@ npm run build    # production build in dist/
 Above 500px wide, the app renders in a 390×844 phone frame with a **Demo controls** panel beside it. At 500px or less it goes full screen; long-press the `vietpay.` wordmark to open the panel. From the panel you can:
 
 - Reset the demo.
+- Switch the language between English (default) and Tiếng Việt. The choice is saved in `localStorage` (`vp-lang`) and the page reloads with progress kept.
 - Force the capture result.
 - Force the eKYC result.
 - Jump to any screen.
@@ -33,7 +34,7 @@ Progress is saved in `localStorage` (`vp-proto-v1`), so a refresh keeps it.
 
 ## Stack
 
-Vite, React 18, TypeScript, CSS modules, Framer Motion, canvas-confetti and React Router. State lives in a single `useReducer` store (`src/store.tsx`). All UI strings are in `src/copy/vi.ts`.
+Vite, React 18, TypeScript, CSS modules, Framer Motion, canvas-confetti and React Router. State lives in a single `useReducer` store (`src/store.tsx`). All UI strings are in `src/copy/vi.ts` and `src/copy/en.ts` (same shape, typed against `vi`). The UI defaults to English. Business data from the certificate (name, address, the document title on the fake paper) stays in Vietnamese, and categories are stored as their Vietnamese value and shown in the current language.
 
 | Route | Screen |
 |---|---|

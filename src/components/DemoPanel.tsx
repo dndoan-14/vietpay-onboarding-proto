@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { copy } from '../copy';
+import { copy, lang, setLang, type Lang } from '../copy';
 import { STORAGE_KEY, useStore, type State } from '../store';
 import s from './DemoPanel.module.css';
 
@@ -45,6 +45,17 @@ export function DemoPanel({ onClose }: { onClose?: () => void }) {
       <button className={s.reset} onClick={reset}>
         {c.reset}
       </button>
+
+      <fieldset className={s.group}>
+        <legend>{c.language}</legend>
+        <div className={s.langs}>
+          {(Object.keys(c.langs) as Lang[]).map((l) => (
+            <button key={l} className={l === lang ? s.langOn : ''} aria-pressed={l === lang} onClick={() => setLang(l)}>
+              {c.langs[l]}
+            </button>
+          ))}
+        </div>
+      </fieldset>
 
       <fieldset className={s.group}>
         <legend>{c.capture}</legend>
