@@ -128,8 +128,8 @@ export function Confirm({ manual = false }: { manual?: boolean }) {
 
     const labelRow = (
       <span className={s.labelRow}>
-        <span className={isFlag ? s.flagText : s.label}>{isFlag ? seed.ocrResult.address.reason : label}</span>
-        {isFlag ? <Pen size={16} className={s.pen} label={c.editLabel(label)} /> : tag(field)}
+        <span className={s.label}>{label}</span>
+        {isFlag ? <span className={s.flagText}>{seed.ocrResult.address.reason}</span> : tag(field)}
       </span>
     );
 
@@ -196,7 +196,10 @@ export function Confirm({ manual = false }: { manual?: boolean }) {
             aria-label={isFlag ? `${label}: ${fields[field]}. ${seed.ocrResult.address.reason}` : undefined}
           >
             {labelRow}
-            <span className={fields[field] ? s.value : s.placeholder}>{fields[field] || c.empty}</span>
+            <span className={s.valueRow}>
+              <span className={fields[field] ? s.value : s.placeholder}>{fields[field] || c.empty}</span>
+              {isFlag && <Pen size={18} className={s.pen} />}
+            </span>
           </button>
         )}
         {err && (
@@ -211,7 +214,7 @@ export function Confirm({ manual = false }: { manual?: boolean }) {
   const catErr = errors.category;
 
   return (
-    <Screen label={manual ? c.manualTitle : c.title}>
+    <Screen grey label={manual ? c.manualTitle : c.title}>
       <Nav step={1} />
       <Title sub={manual ? c.manualSubtitle : c.subtitle}>{manual ? c.manualTitle : c.title}</Title>
 

@@ -2,7 +2,6 @@
   margin-top: 24px;
   border-radius: var(--r-group);
   background: #fff;
-  border: 1px solid var(--sep);
   overflow: hidden;
 }
 
@@ -15,7 +14,7 @@
   content: '';
   position: absolute;
   top: 0;
-  left: 16px;
+  left: 0;
   right: 0;
   height: 1px;
   background: var(--sep);
@@ -35,7 +34,7 @@
   flex-direction: column;
   gap: 4px;
   width: 100%;
-  padding: 14px 16px;
+  padding: 16px;
   text-align: left;
 }
 .rowBtn:focus-visible { outline-offset: -3px; }
@@ -47,22 +46,24 @@
   gap: 8px;
   min-height: 18px;
 }
-.label { font-size: 13px; font-weight: 600; color: var(--muted); }
-.flagText { font-size: 13px; font-weight: 700; color: var(--amber); }
+.label { font-size: 14px; color: var(--muted); }
+.flagText { font-size: 14px; font-weight: 600; color: var(--amber); }
+.valueRow { display: flex; align-items: center; gap: 12px; }
+.valueRow > :first-child { flex: 1; min-width: 0; }
 .pen { color: var(--amber); flex: none; }
 
 .tagOk {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--green);
   white-space: nowrap;
 }
 
-.value { font-size: 17px; line-height: 1.35; color: var(--ink); }
-.placeholder { font-size: 17px; line-height: 1.35; color: #A1A4AA; }
+.value { font-size: 18px; line-height: 1.35; color: var(--ink); }
+.placeholder { font-size: 18px; line-height: 1.35; color: #A1A4AA; }
 
 .input {
   width: 100%;
@@ -70,7 +71,7 @@
   padding: 0;
   margin: 0;
   background: transparent;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.35;
   color: var(--ink);
   caret-color: var(--red);

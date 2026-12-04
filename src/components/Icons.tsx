@@ -37,7 +37,7 @@ export const Camera = (p: P) => (
   </Svg>
 );
 export const Pen = (p: P) => (
-  <Svg {...p}><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z" /></Svg>
+  <Svg {...p}><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z" /><path d="M14 6l4 4" /></Svg>
 );
 export const Doc = (p: P) => (
   <Svg {...p}>
