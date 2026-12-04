@@ -1,0 +1,133 @@
+.greeting {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.card {
+  margin-top: 20px;
+  background: #fff;
+  border-radius: var(--r-card);
+  padding: 18px 16px 6px;
+}
+.cardHead { display: flex; align-items: baseline; justify-content: space-between; }
+.cardTitle { font-size: 17px; font-weight: 700; margin: 0; }
+.count { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 10px 0 18px; }
+.seg { height: 6px; border-radius: 3px; background: #DCDCE2; }
+.segOn { background: var(--ink); }
+
+.steps { list-style: none; margin: 0; padding: 0; }
+.step { display: flex; gap: 12px; }
+.rail { display: flex; flex-direction: column; align-items: center; width: 24px; flex: none; }
+.circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #D1D1D6;
+  display: grid;
+  place-items: center;
+  color: #A1A4AA;
+  flex: none;
+}
+.connector { width: 2px; flex: 1; min-height: 12px; background: var(--sep); margin: 3px 0; }
+.done .circle { background: var(--ink); border-color: var(--ink); color: #fff; }
+.done .connector { background: var(--ink); }
+.now .circle { border-color: #F5A524; box-shadow: 0 0 0 3px var(--amber-bg); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #F5A524; }
+.locked .circle { border-style: dashed; }
+
+.stepBody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 1px 0 18px; }
+.stepTitle { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.stepSub { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.locked .stepTitle { color: var(--muted); }
+.now .stepSub { color: var(--amber); font-weight: 600; }
+
+.stepAside { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+.smallBtn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pos {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border-radius: var(--r-group);
+}
+.posIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.posText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.posTitle { font-size: 15px; font-weight: 600; }
+.posSub { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.posBtn { font-size: 15px; font-weight: 600; padding: 8px 4px 8px 8px; text-decoration: underline; text-underline-offset: 3px; }
+
+.tabSpacer { height: 64px; flex: none; }
+.tabs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 8px 26px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--sep);
+}
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 4px 0;
+}
+.tabOn { color: var(--ink); }
+.tabLocked:disabled { opacity: 0.7; }
+
+.bigCheck {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  margin: 4px 0 14px;
+}
+.sheetTitle { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
+.expected { margin: 0; font-size: 16px; color: var(--muted); line-height: 1.5; }
+.expected strong { color: var(--ink); font-weight: 700; }
+.sheetRows { list-style: none; margin: 18px 0 22px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.sheetRows li { display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.4; }
+.rowIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.sheetBtns { display: flex; flex-direction: column; gap: 10px; }

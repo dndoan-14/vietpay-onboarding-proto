@@ -1,0 +1,48 @@
+.panel {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 13px;
+  box-shadow: 0 1px 2px rgba(17, 18, 20, 0.06);
+}
+.head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.title { font-size: 15px; font-weight: 700; margin: 0; }
+.close { font-weight: 600; color: var(--muted); padding: 6px 4px; }
+
+.reset {
+  width: 100%;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+.group {
+  border: 0;
+  padding: 0;
+  margin: 14px 0 0;
+}
+.group legend {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 6px;
+  padding: 0;
+}
+.radio { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; }
+.radio input { accent-color: var(--ink); margin: 0; }
+
+.jumps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.jumps button {
+  height: 32px;
+  border-radius: 8px;
+  background: var(--bg);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.legend { margin: 14px 0 0; color: var(--muted); }
+.hint { margin: 4px 0 0; color: var(--muted); font-size: 11px; }

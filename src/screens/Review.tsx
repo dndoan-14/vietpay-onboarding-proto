@@ -1,0 +1,123 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { copy } from '../copy';
+import { Button, Nav, Screen, Title } from '../components/ui';
+import { Bank, Check, Face, Store } from '../components/Icons';
+import { seed } from '../lib/seed';
+import { useShake } from '../lib/useShake';
+import { useStore } from '../store';
+import s from './Review.module.css';
+
+const c = copy.review;
+const SUBMIT_MS = 1000;
+
+export function Review() {
+  const { state, dispatch } = useStore();
+  const navigate = useNavigate();
+  const { fields, source } = state.license;
+  const [agreed, setAgreed] = useState(false);
+  const [error, setError] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [boxControls, shakeBox] = useShake();
+
+  const submit = () => {
+    if (!agreed) {
+      setError(true);
+      shakeBox();
+      return;
+    }
+    setSubmitting(true);
+    window.setTimeout(() => {
+      dispatch({ type: 'SUBMIT' });
+      navigate('/home', { replace: true, state: { sheet: true } });
+    }, SUBMIT_MS);
+  };
+
+  const storeSub = [fields.regNumber, fields.category].filter(Boolean).join(' · ');
+
+  return (
+    <Screen grey label={c.title}>
+      <Nav step={3} />
+      <Title sub={c.subtitle}>{c.title}</Title>
+
+      <ul className={s.group}>
+        <li className={s.row}>
+          <span className={s.tile} role="img" aria-label={c.storeIcon}>
+            <Store size={20} />
+          </span>
+          <span className={s.text}>
+            <span className={s.title}>{fields.businessName}</span>
+            <span className={s.sub}>{storeSub}</span>
+          </span>
+          <button
+            className={s.edit}
+            aria-label={c.editLabel}
+            onClick={() => navigate(source === 'manual' ? '/license/manual' : '/license/confirm')}
+          >
+            {c.edit}
+          </button>
+        </li>
+        <li className={s.row}>
+          <span className={s.tile} role="img" aria-label={c.faceIcon}>
+            <Face size={20} />
+          </span>
+          <span className={s.text}>
+            <span className={s.title}>{seed.merchant.owner}</span>
+            <span className={s.sub}>{c.verified}</span>
+          </span>
+        </li>
+        <li className={s.row}>
+          <span className={`${s.tile} ${s.tileGreen}`} role="img" aria-label={c.bankIcon}>
+            <Bank size={20} />
+          </span>
+          <span className={s.text}>
+            <span className={s.title}>{c.bank}</span>
+            <span className={s.sub}>{c.bankSub}</span>
+          </span>
+        </li>
+      </ul>
+
+      <div className={s.consent}>
+        <button
+          role="checkbox"
+          aria-checked={agreed}
+          aria-invalid={error && !agreed}
+          aria-describedby={error && !agreed ? 'consent-err' : undefined}
+          className={s.consentBtn}
+          onClick={() => {
+            setAgreed(!agreed);
+            setError(false);
+          }}
+        >
+          <motion.span
+            animate={boxControls}
+            className={`${s.box} ${agreed ? s.boxOn : ''} ${error && !agreed ? s.boxErr : ''}`}
+            aria-hidden="true"
+          >
+            {agreed && <Check size={14} strokeWidth={3.5} />}
+          </motion.span>
+          <span className={s.consentText}>{c.consent}</span>
+        </button>
+        {error && !agreed && (
+          <p id="consent-err" className={s.error} role="alert">
+            {c.consentError}
+          </p>
+        )}
+      </div>
+
+      <div className={s.footer}>
+        <Button onClick={submit} disabled={submitting} aria-busy={submitting} className={submitting ? s.busy : ''}>
+          {submitting ? (
+            <>
+              <span className={s.spinner} aria-hidden="true" />
+              {c.submitting}
+            </>
+          ) : (
+            c.submit
+          )}
+        </Button>
+      </div>
+    </Screen>
+  );
+}

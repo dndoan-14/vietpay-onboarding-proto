@@ -1,0 +1,45 @@
+/* Mirrors src/tokens.ts — keep in sync */
+:root {
+  --ink: #111214;
+  --red: #D71920;
+  --bg: #F2F2F7;
+  --muted: #6B6F76;
+  --sep: #E5E5EA;
+  --green: #1E7F4A;
+  --green-bg: #E6F4EC;
+  --amber: #8A5A00;
+  --amber-bg: #FFF3D6;
+  --font: -apple-system, 'SF Pro Text', 'Be Vietnam Pro', system-ui, sans-serif;
+  --r-card: 18px;
+  --r-group: 16px;
+  --r-btn: 16px;
+  --r-pill: 999px;
+
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root { margin: 0; height: 100%; }
+
+body { background: #E9EAEE; overflow: hidden; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+button:disabled { cursor: default; }
+
+:focus { outline: none; }
+:focus-visible { outline: 2px solid #2D6BFF; outline-offset: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 500px) {
+  body { background: #fff; }
+}
