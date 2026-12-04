@@ -11,7 +11,7 @@ Each completed task updates the game-like layer: the points chip (0 → 100 → 
 
 > **All data is fake.** There is no backend, camera, OCR or bank SDK. Delays are simulated with `setTimeout`.
 
-- **Live:** _(Vercel URL pending)_
+- **Live:** https://vietpay-onboarding-proto.vercel.app
 - **Repo:** https://github.com/dndoan-14/vietpay-onboarding-proto
 
 ## Run
