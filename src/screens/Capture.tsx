@@ -3,14 +3,14 @@ import { useNavigate } from 'react-router-dom';
 import { copy } from '../copy';
 import { Sheet } from '../components/Sheet';
 import { Button, Nav, Screen, Title } from '../components/ui';
-import { Camera, Check, Doc } from '../components/Icons';
+import { Alert, Camera, Check, Doc } from '../components/Icons';
 import { useStore } from '../store';
 import s from './Capture.module.css';
 
 const c = copy.capture;
 const AUTO_MS = 1500;
 const TICK_MS = 400;
-const CHECK_MS = 1600;
+const CHECK_MS = TICK_MS * 4 + 100;
 const PDF_MS = 1200;
 
 export function Capture() {
@@ -76,7 +76,15 @@ export function Capture() {
       <Title>{c.title}</Title>
 
       <div className={`${s.viewer} ${s[view] ?? ''}`} role="img" aria-label={c.viewerLabel}>
-        {view === 'empty' && <span className={s.hint}>{c.hint}</span>}
+        {view === 'empty' && (
+          <>
+            <span className={s.hint}>{c.hint}</span>
+            <span className={s.place}>
+              <Doc size={24} />
+              {c.placeHint}
+            </span>
+          </>
+        )}
         <span className={`${s.corner} ${s.tl}`} />
         <span className={`${s.corner} ${s.tr}`} />
         <span className={`${s.corner} ${s.bl}`} />
@@ -84,13 +92,11 @@ export function Capture() {
 
         {view !== 'empty' && (
           <div className={s.paper}>
-            <span className={s.emblem} />
             <span className={s.paperTitle}>{c.paperTitle}</span>
             {[88, 72, 80, 64, 84, 58, 76].map((w, i) => (
               <span key={i} className={s.line} style={{ width: `${w}%` }} />
             ))}
             {view === 'error' && <span className={s.glare} aria-label={c.glareLabel} role="img" />}
-            {view === 'checking' && <span className={s.scan} />}
             {view === 'success' && (
               <span className={s.badge} role="img" aria-label={c.successBadge}>
                 <Check size={18} strokeWidth={3} />
@@ -98,6 +104,8 @@ export function Capture() {
             )}
           </div>
         )}
+
+        {view === 'checking' && <span className={s.scan} />}
 
         {view === 'pdf' && (
           <div className={s.reading}>
@@ -112,7 +120,7 @@ export function Capture() {
           <ul className={s.list}>
             {c.checklist.map((item) => (
               <li key={item}>
-                <Check size={16} strokeWidth={3} className={s.tick} />
+                <Check size={18} strokeWidth={2.5} className={s.tick} />
                 {item}
               </li>
             ))}
@@ -124,9 +132,15 @@ export function Capture() {
             <p className="sr-only">{c.checking}</p>
             <ul className={s.list}>
               {c.criteria.map((item, i) => (
-                <li key={item} className={i < ticks ? '' : s.pending}>
-                  {i < ticks ? <Check size={16} strokeWidth={3} className={s.tick} /> : <span className={s.spin} />}
-                  {i < ticks ? item : `${item}…`}
+                <li key={item} className={i > ticks ? s.pending : ''}>
+                  {i < ticks ? (
+                    <Check size={18} strokeWidth={2.5} className={s.tick} />
+                  ) : i === ticks ? (
+                    <span className={s.spin} />
+                  ) : (
+                    <span className={s.todoDot} />
+                  )}
+                  {item}
                 </li>
               ))}
             </ul>
@@ -135,7 +149,10 @@ export function Capture() {
 
         {view === 'error' && (
           <>
-            <h2 className={s.resultTitle}>{c.errorTitle}</h2>
+            <h2 className={s.resultTitle}>
+              <Alert size={22} className={s.alert} label={c.errorIcon} />
+              {c.errorTitle}
+            </h2>
             <p className={s.resultText}>{c.errorBody}</p>
           </>
         )}
@@ -167,6 +184,7 @@ export function Capture() {
             </p>
           </>
         )}
+        {(view === 'checking' || view === 'pdf') && <Button disabled>{c.continue}</Button>}
         {view === 'error' && (
           <>
             <Button onClick={startCheck}>{c.retake}</Button>
