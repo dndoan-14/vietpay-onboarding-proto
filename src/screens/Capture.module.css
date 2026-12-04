@@ -134,20 +134,7 @@
   box-shadow: 0 4px 12px rgba(30, 127, 74, 0.4);
 }
 
-.pdf .paper {
-  position: absolute;
-  top: 58px;
-  left: 50%;
-  width: 66%;
-  transform: translateX(-50%) rotate(-2deg);
-  background: #FBFAF3;
-  border-radius: 4px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
+.pdf .paper { opacity: 0.35; }
 .reading {
   position: absolute;
   inset: 0;
@@ -268,15 +255,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scan, .glare, .spin { animation: none; }
-  .scan {
-  position: absolute;
-  left: 32px;
-  right: 32px;
-  top: 50%;
-  height: 2px;
-  z-index: 3;
-  background: #fff;
-  box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.55);
-  animation: scan 1.2s ease-in-out infinite alternate;
-}
 }
