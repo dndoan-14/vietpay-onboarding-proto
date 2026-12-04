@@ -11,6 +11,9 @@ Each completed task updates the game-like layer: the points chip (0 → 100 → 
 
 > **All data is fake.** There is no backend, camera, OCR or bank SDK. Delays are simulated with `setTimeout`.
 
+- **Live:** _(Vercel URL pending)_
+- **Repo:** https://github.com/dndoan-14/vietpay-onboarding-proto
+
 ## Run
 
 ```bash
@@ -48,5 +51,9 @@ Vite, React 18, TypeScript, CSS modules, Framer Motion, canvas-confetti and Reac
 - Phone number and OTP (screens 1–2b), the approval wait, screen 11, and the 1.000đ test (10a–10d).
 - The points page and redemption.
 - Smart POS ordering. "Chuẩn bị", "Xem" and the other tabs show "Sẽ có trong bản tiếp theo".
+
+## AI usage
+
+Built with Claude Code from a written spec (`prototype-spec.md`), covering the design tokens, screens, state model and acceptance checklist. Claude Code scaffolded the project, wrote the screens and checked each flow in headless Chrome. The design decisions and the spec are the author's.
 
 Prototype · dữ liệu giả · Daniel Doan
