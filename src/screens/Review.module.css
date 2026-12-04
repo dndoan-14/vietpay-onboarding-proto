@@ -10,22 +10,22 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 14px;
+  padding: 16px;
 }
 .row + .row::before {
   content: '';
   position: absolute;
   top: 0;
-  left: 64px;
+  left: 0;
   right: 0;
   height: 1px;
   background: var(--sep);
 }
 .tile {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   background: var(--bg);
   display: grid;
   place-items: center;
@@ -33,19 +33,17 @@
 }
 .tileGreen { background: var(--green-bg); color: var(--green); }
 .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.title { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
-.sub { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.title { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
+.sub { font-size: 15px; color: var(--muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .edit {
   flex: none;
-  padding: 8px 4px 8px 8px;
-  font-size: 15px;
+  padding: 8px 0 8px 4px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
-.consent { margin-top: 20px; }
+.consent { margin-top: 24px; }
 .consentBtn {
   display: flex;
   align-items: flex-start;
@@ -56,11 +54,11 @@
   border-radius: 8px;
 }
 .box {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   flex: none;
-  margin-top: 1px;
-  border-radius: 5px;
+  margin-top: 0;
+  border-radius: 6px;
   border: 2px solid #A1A4AA;
   background: #fff;
   color: #fff;
@@ -69,8 +67,9 @@
 }
 .boxOn { background: var(--ink); border-color: var(--ink); }
 .boxErr { border-color: var(--red); }
-.consentText { font-size: 15px; line-height: 1.45; }
-.error { margin: 8px 0 0 34px; font-size: 13px; color: var(--red); }
+.consentText { font-size: 16px; line-height: 1.45; }
+.terms { text-decoration: underline; text-underline-offset: 3px; }
+.error { margin: 8px 0 0 36px; font-size: 13px; color: var(--red); }
 
 .footer { margin-top: auto; padding-top: 24px; }
 .busy:disabled { opacity: 1; }

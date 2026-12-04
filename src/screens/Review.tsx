@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { copy } from '../copy';
 import { Button, Nav, Screen, Title } from '../components/ui';
-import { Bank, Check, Face, Store } from '../components/Icons';
+import { Archive, Bank, Check, User } from '../components/Icons';
 import { seed } from '../lib/seed';
 import { useShake } from '../lib/useShake';
 import { useStore } from '../store';
@@ -44,7 +44,7 @@ export function Review() {
       <ul className={s.group}>
         <li className={s.row}>
           <span className={s.tile} role="img" aria-label={c.storeIcon}>
-            <Store size={20} />
+            <Archive size={20} />
           </span>
           <span className={s.text}>
             <span className={s.title}>{fields.businessName}</span>
@@ -60,7 +60,7 @@ export function Review() {
         </li>
         <li className={s.row}>
           <span className={s.tile} role="img" aria-label={c.faceIcon}>
-            <Face size={20} />
+            <User size={20} />
           </span>
           <span className={s.text}>
             <span className={s.title}>{seed.merchant.owner}</span>
@@ -97,7 +97,10 @@ export function Review() {
           >
             {agreed && <Check size={14} strokeWidth={3.5} />}
           </motion.span>
-          <span className={s.consentText}>{c.consent}</span>
+          <span className={s.consentText}>
+            {c.consent}
+            <span className={s.terms}>{c.consentTerms}</span>
+          </span>
         </button>
         {error && !agreed && (
           <p id="consent-err" className={s.error} role="alert">
