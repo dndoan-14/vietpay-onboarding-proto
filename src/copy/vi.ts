@@ -16,6 +16,7 @@ export const vi = {
     fly: (n: number) => `+${n}`,
     licenseDone: 'Đã xong giấy ĐKKD',
     accountDone: 'Đã mở tài khoản nhận tiền',
+    submitted: 'Đã nộp hồ sơ',
     earnedLabel: (n: number) => `Đã nhận ${n} điểm`,
     toEarnLabel: (n: number) => `Nhận ${n} điểm khi xong`,
   },
@@ -183,6 +184,7 @@ export const vi = {
     sheet: {
       title: 'Đã nộp hồ sơ',
       expectedLead: 'Dự kiến có kết quả ',
+      expectedEnd: '.',
       notifyRow: 'Báo ngay khi hồ sơ được duyệt',
       speakRow: 'Đọc to "Đã nhận 45.000đ" tại quầy',
       enable: 'Bật thông báo',

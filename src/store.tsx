@@ -98,7 +98,7 @@ function reducer(s: State, a: Action): State {
     case 'ACCOUNT_DONE':
       return complete({ ...s, account: { step: 3, runs: s.account.runs + 1 } }, 'account', copy.reward.accountDone);
     case 'SUBMIT':
-      return { ...complete(s, 'submit'), submitted: true };
+      return { ...complete(s, 'submit', copy.reward.submitted), submitted: true };
     case 'CLEAR_REWARD':
       return { ...s, lastReward: undefined };
     case 'SET_DEMO':

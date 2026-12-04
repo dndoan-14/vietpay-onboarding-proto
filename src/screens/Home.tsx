@@ -1,11 +1,15 @@
+import { useRef } from 'react';
+import { motion } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { copy } from '../copy';
 import { useToast } from '../components/Layout';
+import { RewardFly } from '../components/RewardFly';
 import { Sheet } from '../components/Sheet';
 import { Button, Header, PointsChip, RewardPill, Screen } from '../components/ui';
-import { Bank, Bell, Check, Grid, Home as HomeIcon, Lock, Pos, Speaker } from '../components/Icons';
+import { Bank, Bell, Check, Grid, Home as HomeIcon, Pos, Speaker } from '../components/Icons';
 import { seed } from '../lib/seed';
-import { useStore } from '../store';
+import { useRewardMoment } from '../lib/useRewardMoment';
+import { useStore, type TaskId } from '../store';
 import s from './Home.module.css';
 
 const c = copy.home;
@@ -18,6 +22,10 @@ export function Home() {
   const navigate = useNavigate();
   const location = useLocation();
   const sheetOpen = !!(location.state as { sheet?: boolean } | null)?.sheet;
+  const chipRef = useRef<HTMLSpanElement>(null);
+  const stepRefs = useRef<Partial<Record<TaskId, HTMLElement | null>>>({});
+  // The submit reward plays once the 9a sheet is out of the way.
+  const { display, fly, chip } = useRewardMoment(chipRef, stepRefs, !sheetOpen);
 
   const closeSheet = () => navigate('/home', { replace: true, state: null });
   const enableNotifications = () => {
@@ -41,7 +49,14 @@ export function Home() {
   return (
     <>
       <Screen grey label={c.greeting(seed.merchant.shortName)}>
-        <Header chip={<PointsChip value={state.points} total={state.points} />} />
+        <Header
+          avatar={false}
+          chip={
+            <motion.span animate={chip} style={{ display: 'inline-flex' }}>
+              <PointsChip ref={chipRef} value={display} total={state.points} />
+            </motion.span>
+          }
+        />
         <h1 className={s.greeting}>{c.greeting(seed.merchant.shortName)}</h1>
 
         <section className={s.card} aria-labelledby="roadmap-title">
@@ -66,12 +81,21 @@ export function Home() {
 
           <ol className={s.steps}>
             {steps.map((st, i) => (
-              <li key={st.key} className={`${s.step} ${s[st.state]}`}>
+              <li
+                key={st.key}
+                className={`${s.step} ${s[st.state]}`}
+                ref={
+                  st.key === 'submitted'
+                    ? (el) => {
+                        stepRefs.current.submit = el;
+                      }
+                    : undefined
+                }
+              >
                 <span className={s.rail} aria-hidden="true">
                   <span className={s.circle}>
                     {st.state === 'done' && <Check size={14} strokeWidth={3} />}
                     {st.state === 'now' && <span className={s.dot} />}
-                    {st.state === 'locked' && <Lock size={12} />}
                   </span>
                   {i < steps.length - 1 && <span className={s.connector} />}
                 </span>
@@ -81,13 +105,15 @@ export function Home() {
                     <span className="sr-only"> · {r.stateLabels[st.state]}</span>
                   </span>
                   <span className={s.stepSub}>{st.sub}</span>
+                  {st.key === 'qr' && (
+                    <button className={s.smallBtn} onClick={soon}>
+                      {r.steps.qr.action}
+                    </button>
+                  )}
                 </div>
                 {st.key === 'qr' && (
                   <div className={s.stepAside}>
                     <RewardPill amount={50} earned={false} />
-                    <button className={s.smallBtn} onClick={soon}>
-                      {r.steps.qr.action}
-                    </button>
                   </div>
                 )}
                 {st.key === 'firstPay' && (
@@ -125,7 +151,7 @@ export function Home() {
           {c.tabs.bank}
         </button>
         <button className={`${s.tab} ${s.tabLocked}`} disabled>
-          <Lock size={22} />
+          <Pos size={22} />
           {c.tabs.epos}
         </button>
         <button className={s.tab} onClick={soon}>
@@ -142,6 +168,7 @@ export function Home() {
         <p className={s.expected}>
           {c.sheet.expectedLead}
           <strong>{seed.expectedResultDate}</strong>
+          {c.sheet.expectedEnd}
         </p>
         <ul className={s.sheetRows}>
           <li>
@@ -159,11 +186,13 @@ export function Home() {
         </ul>
         <div className={s.sheetBtns}>
           <Button onClick={enableNotifications}>{c.sheet.enable}</Button>
-          <Button variant="secondary" onClick={closeSheet}>
+          <button className={s.later} onClick={closeSheet}>
             {c.sheet.later}
-          </Button>
+          </button>
         </div>
       </Sheet>
+
+      <RewardFly fly={fly} />
     </>
   );
 }

@@ -17,6 +17,7 @@ const FLY_MS = 600;
 export function useRewardMoment(
   chipRef: RefObject<HTMLElement>,
   cardRefs: RefObject<Partial<Record<TaskId, HTMLElement | null>>>,
+  enabled = true,
 ) {
   const { state, dispatch } = useStore();
   const { frame } = useFrame();
@@ -34,7 +35,7 @@ export function useRewardMoment(
   }, [state.points, reward]);
 
   useEffect(() => {
-    if (!reward) return;
+    if (!reward || !enabled) return;
     busy.current = true;
     const from = state.points - reward.amount;
     const to = state.points;
@@ -99,7 +100,7 @@ export function useRewardMoment(
     };
     // Run once per reward.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reward?.at]);
+  }, [reward?.at, enabled]);
 
   return { display, fly, chip };
 }

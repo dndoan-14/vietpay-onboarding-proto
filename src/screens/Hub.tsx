@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { copy } from '../copy';
-import { FramePortal } from '../components/Layout';
+import { RewardFly } from '../components/RewardFly';
 import { Button, Header, PointsChip, RewardPill, Screen, Title } from '../components/ui';
 import { Check, Lock } from '../components/Icons';
 import { useRewardMoment } from '../lib/useRewardMoment';
@@ -102,24 +102,7 @@ export function Hub() {
         <Button onClick={() => navigate(ROUTES[cta])}>{c.cta[cta]}</Button>
       </div>
 
-      {fly && (
-        <FramePortal>
-          <motion.span
-            className={s.fly}
-            aria-hidden="true"
-            initial={{ x: fly.from.x, y: fly.from.y, scale: 1, opacity: 1 }}
-            animate={{
-              x: [fly.from.x, fly.from.x + (fly.to.x - fly.from.x) * 0.25, fly.to.x],
-              y: [fly.from.y, fly.from.y - (fly.from.y - fly.to.y) * 0.8, fly.to.y],
-              scale: [1, 1.15, 0.7],
-              opacity: [1, 1, 0.4],
-            }}
-            transition={{ duration: 0.6, ease: 'easeInOut', times: [0, 0.55, 1] }}
-          >
-            {copy.reward.fly(fly.amount)}
-          </motion.span>
-        </FramePortal>
-      )}
+      <RewardFly fly={fly} />
     </Screen>
   );
 }

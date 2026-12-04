@@ -76,13 +76,13 @@ export function Avatar() {
   );
 }
 
-export function Header({ chip }: { chip: ReactNode }) {
+export function Header({ chip, avatar = true }: { chip: ReactNode; avatar?: boolean }) {
   return (
     <header className={s.header}>
       <Wordmark />
       <div className={s.headerRight}>
         {chip}
-        <Avatar />
+        {avatar && <Avatar />}
       </div>
     </header>
   );
