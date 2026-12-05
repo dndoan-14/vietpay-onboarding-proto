@@ -3,10 +3,11 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { StoreProvider } from './store';
 import App from './App';
-import { lang } from './copy';
+import { copy, lang } from './copy';
 import './index.css';
 
 document.documentElement.lang = lang;
+document.title = copy.app.docTitle;
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

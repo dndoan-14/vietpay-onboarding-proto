@@ -3,6 +3,7 @@ import type { Copy } from './vi';
 export const en: Copy = {
   app: {
     wordmark: 'vietpay',
+    docTitle: 'Vietpay · Set up to get paid',
     points: (n: number) => `${n} pts`,
     pointsLabel: (n: number) => `You have ${n} points`,
     avatarLabel: (name: string) => `${name}'s account`,

@@ -3,6 +3,7 @@ import { seed } from '../lib/seed';
 export const vi = {
   app: {
     wordmark: 'vietpay',
+    docTitle: 'Vietpay · Thiết lập để nhận tiền',
     points: (n: number) => `${n} điểm`,
     pointsLabel: (n: number) => `Bạn có ${n} điểm`,
     avatarLabel: (name: string) => `Tài khoản của ${name}`,
