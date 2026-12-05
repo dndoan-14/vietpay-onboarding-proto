@@ -14,6 +14,31 @@ Each completed task updates the game-like layer: the points chip (0 → 100 → 
 - **Live:** https://vietpay-onboarding-proto.vercel.app
 - **Repo:** https://github.com/dndoan-14/vietpay-onboarding-proto
 
+## How to try it
+
+**On a desktop browser**
+
+1. Open the live link. The app runs in a 390×844 phone frame, in English by default.
+2. Use the **Demo controls** panel on the right to switch to Tiếng Việt, reset, force capture or eKYC results, or jump to any screen.
+3. Scan the QR code under the panel to open the same prototype on your phone.
+
+**On a phone**
+
+1. Scan the QR from the desktop page, or open the live link directly. On a phone the app fills the screen, with no fake frame.
+2. Long-press the `vietpay.` wordmark (about 1 second) to open Demo controls. **Reset demo** starts over.
+3. A good run:
+   - Scan the certificate; the first try fails with glare, retake.
+   - Confirm the details; the flagged address must be checked.
+   - Open the payout account; eKYC stops at step 2, retry.
+   - Review and submit, then see points climb to 300 on Home.
+
+**Full screen (installed)**
+
+- **iPhone (Safari):** tap the black "Add to Home Screen for full screen" banner and follow the two steps: Share, then **Add to Home Screen**. Open Vietpay from the new Home Screen icon to run it without browser bars. The banner doesn't show inside the installed app, and × hides it for good.
+- **Android (Chrome):** menu ⋮ → **Install app** (or **Add to Home screen**).
+
+Progress and the language choice are kept on the device, including after a refresh or reopening the app.
+
 ## Run
 
 ```bash
