@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { copy } from '../copy';
@@ -14,7 +14,16 @@ const ORDER: TaskId[] = ['license', 'account', 'submit'];
 const ROUTES: Record<TaskId, string> = { license: '/license/capture', account: '/account', submit: '/review' };
 
 export function Hub() {
-  const { state } = useStore();
+  const { state, dispatch } = useStore();
+  // Pulse the Next card once on the first hub visit. Reset clears the flag,
+  // which replays it (even if the hub is already on screen).
+  const [pulseRun, setPulseRun] = useState(0);
+  useEffect(() => {
+    if (state.hubIntroSeen) return;
+    setPulseRun((n) => n + 1);
+    dispatch({ type: 'HUB_INTRO_SEEN' });
+  }, [state.hubIntroSeen, dispatch]);
+  const introPulse = pulseRun > 0;
   const navigate = useNavigate();
   const chipRef = useRef<HTMLSpanElement>(null);
   const cardRefs = useRef<Partial<Record<TaskId, HTMLElement | null>>>({});
@@ -64,11 +73,11 @@ export function Hub() {
           const isDone = state.tasks[id] === 'done';
           const locked = isLocked(id);
           const meta = id === 'submit' ? (locked ? c.tasks.submit.metaLocked : c.tasks.submit.meta) : task.meta;
-          const cls = [s.card, isDone && s.cardDone, locked && s.cardLocked, id === next && s.cardNext]
+          const cls = [s.card, isDone && s.cardDone, locked && s.cardLocked, id === next && s.cardNext, id === next && introPulse && s.pulse]
             .filter(Boolean)
             .join(' ');
           return (
-            <li key={id}>
+            <li key={id === next && introPulse ? `${id}-${pulseRun}` : id}>
               <button
                 ref={(el) => {
                   cardRefs.current[id] = el;

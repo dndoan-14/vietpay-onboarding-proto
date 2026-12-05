@@ -18,6 +18,8 @@ export type State = {
   };
   account: { step: 0 | 1 | 2 | 3; stoppedAt?: 2; runs: number };
   submitted: boolean;
+  /** First hub visit done (drives the one-time Next-card pulse). Reset clears it. */
+  hubIntroSeen: boolean;
   lastReward?: { amount: number; label: string; at: number; task: TaskId };
   demo: { capture: 'auto' | 'success' | 'error'; ekyc: 'stopFirst' | 'success' };
 };
@@ -40,6 +42,7 @@ export const initialState: State = {
   license: { capture: 'empty', attempts: 0, fields: emptyFields, addressReviewed: false, source: 'photo' },
   account: { step: 0, runs: 0 },
   submitted: false,
+  hubIntroSeen: false,
   demo: { capture: 'auto', ekyc: 'stopFirst' },
 };
 
@@ -55,6 +58,7 @@ export type Action =
   | { type: 'ACCOUNT_DONE' }
   | { type: 'SUBMIT' }
   | { type: 'CLEAR_REWARD' }
+  | { type: 'HUB_INTRO_SEEN' }
   | { type: 'SET_DEMO'; demo: Partial<State['demo']> }
   | { type: 'RESET' };
 
@@ -103,6 +107,8 @@ function reducer(s: State, a: Action): State {
       return { ...complete(s, 'submit', copy.reward.submitted), submitted: true };
     case 'CLEAR_REWARD':
       return { ...s, lastReward: undefined };
+    case 'HUB_INTRO_SEEN':
+      return s.hubIntroSeen ? s : { ...s, hubIntroSeen: true };
     case 'SET_DEMO':
       return { ...s, demo: { ...s.demo, ...a.demo } };
     case 'RESET':
