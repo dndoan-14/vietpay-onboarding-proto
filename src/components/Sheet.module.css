@@ -27,3 +27,7 @@
   letter-spacing: -0.01em;
   margin: 0 0 12px;
 }
+
+@media (max-width: 500px) {
+  .sheet { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+}

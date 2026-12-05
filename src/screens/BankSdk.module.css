@@ -48,3 +48,8 @@
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation-duration: 2s; }
 }
+
+@media (max-width: 500px) {
+  .bar { padding-top: calc(max(env(safe-area-inset-top), 16px) + 12px); }
+  .footer { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+}

@@ -28,6 +28,8 @@ html, body, #root { margin: 0; height: 100%; }
 body { background: #E9EAEE; overflow: hidden; }
 
 button, input, select, textarea { font: inherit; color: inherit; }
+/* iOS zooms into inputs under 16px */
+input, select, textarea { font-size: max(16px, 1em); }
 
 button { cursor: pointer; border: 0; background: none; padding: 0; }
 button:disabled { cursor: default; }
@@ -42,4 +44,17 @@ button:disabled { cursor: default; }
 
 @media (max-width: 500px) {
   body { background: #fff; }
+}
+
+/* Real phone: room for the notch / home indicator */
+:root {
+  --safe-top: 60px;
+  --safe-bottom: 34px;
+}
+@media (max-width: 500px) {
+  :root {
+    --safe-top: calc(max(env(safe-area-inset-top), 16px) + 16px);
+    --safe-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  html, body, #root { height: 100dvh; }
 }
