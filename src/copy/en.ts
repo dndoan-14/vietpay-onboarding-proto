@@ -222,6 +222,8 @@ export const en: Copy = {
     legend: 'Prototype · fake data · Daniel Doan',
     mobileHint: 'Long-press the vietpay wordmark to open this panel',
     language: 'Language',
+    qrTitle: 'Scan to open on your phone',
+    qrLabel: (url: string) => `QR code for ${url}`,
     langs: { vi: 'Tiếng Việt', en: 'English' },
   },
 };

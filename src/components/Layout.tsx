@@ -15,6 +15,7 @@ import { useLocation, type Location } from 'react-router-dom';
 import { copy } from '../copy';
 import { historyIdx, recordEntry, type NavState } from '../lib/nav';
 import { DemoPanel } from './DemoPanel';
+import { LiveQr } from './LiveQr';
 import s from './Layout.module.css';
 
 /* ---------- contexts ---------- */
@@ -159,6 +160,7 @@ export function Layout({ renderRoutes }: { renderRoutes: (location: Location) =>
             {wide && (
               <aside className={s.side} aria-label={copy.demo.title}>
                 <DemoPanel />
+                <LiveQr />
               </aside>
             )}
           </div>

@@ -222,6 +222,8 @@ export const vi = {
     legend: 'Prototype · dữ liệu giả · Daniel Doan',
     mobileHint: 'Nhấn giữ chữ vietpay để mở bảng này',
     language: 'Ngôn ngữ',
+    qrTitle: 'Quét để mở trên điện thoại',
+    qrLabel: (url: string) => `Mã QR mở ${url}`,
     langs: { vi: 'Tiếng Việt', en: 'English' },
   },
 };
