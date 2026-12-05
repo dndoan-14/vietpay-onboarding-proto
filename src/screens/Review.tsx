@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { categoryLabel, copy } from '../copy';
 import { Button, Nav, Screen, Title } from '../components/ui';
 import { Archive, Bank, Check, User } from '../components/Icons';
 import { seed } from '../lib/seed';
 import { useShake } from '../lib/useShake';
-import { useStore } from '../store';
+import { submitUnlocked, useStore } from '../store';
 import s from './Review.module.css';
 
 const c = copy.review;
@@ -33,6 +33,9 @@ export function Review() {
       navigate('/home', { replace: true, state: { sheet: true } });
     }, SUBMIT_MS);
   };
+
+  // Locked until tasks 1 and 2 are done (also reachable via the demo jump).
+  if (!submitUnlocked(state) && !state.submitted) return <Navigate to="/" replace />;
 
   const storeSub = [fields.regNumber, fields.category && categoryLabel(fields.category)].filter(Boolean).join(' · ');
 

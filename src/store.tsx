@@ -98,6 +98,8 @@ function reducer(s: State, a: Action): State {
     case 'ACCOUNT_DONE':
       return complete({ ...s, account: { step: 3, runs: s.account.runs + 1 } }, 'account', copy.reward.accountDone);
     case 'SUBMIT':
+      // Task 3 stays locked until tasks 1 and 2 are done.
+      if (s.tasks.license !== 'done' || s.tasks.account !== 'done') return s;
       return { ...complete(s, 'submit', copy.reward.submitted), submitted: true };
     case 'CLEAR_REWARD':
       return { ...s, lastReward: undefined };
