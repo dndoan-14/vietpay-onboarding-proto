@@ -31,14 +31,18 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 0 16px;
+  padding: 0 14px; /* + 2px border = 16px */
   background: #fff;
+  border: 2px solid transparent;
   border-radius: var(--r-card);
   text-align: left;
   transition: box-shadow 200ms ease, transform 120ms ease;
 }
 .card:active:not(:disabled) { transform: scale(0.99); }
-.cardNext { box-shadow: 0 6px 20px rgba(17, 18, 20, 0.1), 0 1px 2px rgba(17, 18, 20, 0.06); }
+.cardNext {
+  border-color: var(--ink);
+  box-shadow: 0 6px 20px rgba(17, 18, 20, 0.1), 0 1px 2px rgba(17, 18, 20, 0.06);
+}
 .cardLocked { opacity: 0.55; }
 
 .num {
@@ -54,7 +58,7 @@
   color: var(--ink);
 }
 .cardLocked .num { border-color: transparent; background: var(--bg); color: var(--muted); }
-.cardNext .num { border-color: var(--ink); }
+.cardNext .num { border-color: var(--ink); background: var(--ink); color: #fff; }
 .cardDone .num { background: var(--ink); border-color: var(--ink); color: #fff; }
 
 .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
