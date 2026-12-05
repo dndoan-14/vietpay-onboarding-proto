@@ -58,3 +58,12 @@ button:disabled { cursor: default; }
   }
   html, body, #root { height: 100dvh; }
 }
+
+/* Installed (Add to Home Screen): no browser chrome, so always clear the
+   status bar and home indicator, whatever the width (iPad included). */
+@media (display-mode: standalone) {
+  :root {
+    --safe-top: calc(env(safe-area-inset-top) + 16px);
+    --safe-bottom: calc(env(safe-area-inset-bottom) + 16px);
+  }
+}
