@@ -25,7 +25,7 @@ export const en: Copy = {
 
   hub: {
     title: 'Set up to get paid',
-    subtitle: '3 tasks, in any order you like.',
+    subtitle: '3 tasks, in any order.',
     progress: (done: number) => `${done}/3 tasks`,
     timeLeft: {
       none: 'About 7 min',
@@ -47,16 +47,16 @@ export const en: Copy = {
     prepareLead: 'Have ready:',
     prepareBody: " the owner's chip ID card and the business registration certificate (paper or PDF).",
     cta: {
-      license: 'Photograph registration',
+      license: 'Scan certificate',
       account: 'Open payout account',
       submit: 'Review and submit',
     },
   },
 
   capture: {
-    title: 'Photograph your business registration',
+    title: 'Scan your business registration',
     viewerLabel: 'Camera frame',
-    hint: 'Captures when all 4 corners are in and steady',
+    hint: 'Hold still with all 4 corners in',
     placeHint: 'Place the paper in the frame',
     checklist: [
       'Lay it flat on a dark surface',
@@ -71,7 +71,7 @@ export const en: Copy = {
     criteria: ['Sharp image', 'All 4 corners', 'Checking for glare', 'Reading registration number and name'],
     readingFile: 'Reading file…',
     errorTitle: 'Glare on the registration number',
-    errorBody: "Turn off the ceiling light or tilt the paper slightly, then retake. Everything you've done so far is kept.",
+    errorBody: 'Turn off the ceiling light or tilt the paper, then retake. Your progress is kept.',
     retake: 'Retake',
     typeInstead: 'Type it in instead',
     successTitle: 'Got it',
@@ -122,7 +122,7 @@ export const en: Copy = {
       addressFlag: 'Check the address before confirming',
       category: 'Choose a category',
     },
-    categories: ['Coffee & drinks', 'Restaurant', 'Grocery', 'Fashion', 'Other'],
+    categories: ['Café & drinks', 'Restaurant', 'Grocery', 'Fashion', 'Other'],
     categorySheetTitle: 'What do you sell?',
     submit: 'Confirm',
   },
@@ -132,7 +132,7 @@ export const en: Copy = {
     subtitle: "Customer payments land in this account, in your name at PVcomBank. Free, about 3 minutes.",
     stoppedSubtitle: "You stopped at step 2. Finished steps are kept, so you don't start over.",
     steps: [
-      { title: 'Scan ID card chip', sub: 'Hold the card to the back of your phone for 10 seconds', chip: 'Needs: chip ID card' },
+      { title: 'Scan ID card chip', sub: 'Hold card to back of phone for 10 s', chip: 'Needs: chip ID card' },
       { title: 'Record a face video', sub: 'Look straight ahead, good light, no glasses', chip: 'Owner must do this' },
       { title: 'Verify with OTP', sub: 'Enter the code sent by SMS', chip: '' },
     ],
@@ -140,7 +140,7 @@ export const en: Copy = {
     stepFailed: 'Not successful',
     failHint: 'Face not clear. Try a brighter spot and remove glasses and mask.',
     failLabel: 'Not successful',
-    note: "These 3 steps happen in PVcomBank's screens. You'll come back to Vietpay when done.",
+    note: "These 3 steps happen in PVcomBank's app. You'll return to Vietpay after.",
     start: 'Start verification',
     retryFace: 'Record face video',
     backToHub: 'Back to setup',
@@ -191,7 +191,7 @@ export const en: Copy = {
       expectedLead: 'Expected result by ',
       expectedEnd: '.',
       notifyRow: "Notify me as soon as it's approved",
-      speakRow: 'Read "Received 45,000đ" aloud at the counter',
+      speakRow: 'Say "Received 45,000đ" out loud',
       enable: 'Turn on notifications',
       later: 'Later',
     },
@@ -202,7 +202,7 @@ export const en: Copy = {
         submitted: { title: 'Submit application', sub: 'Done · earned +300 pts from 3 setup tasks' },
         reviewing: { title: 'In review', sub: (date: string) => `Expected ${date}` },
         qr: { title: 'Set up counter QR', sub: 'You can do this while you wait', action: 'Set up' },
-        firstPay: { title: 'Receive your first payment', sub: 'Unlocks once approved · the goal of this path' },
+        firstPay: { title: 'Get your first payment', sub: 'Unlocks once approved · the goal of this path' },
       },
       stateLabels: { done: 'Done', now: 'In progress', todo: 'To do', locked: 'Locked' },
     },
