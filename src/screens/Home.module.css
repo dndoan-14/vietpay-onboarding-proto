@@ -44,7 +44,9 @@
 .done .stepTitle, .locked .stepTitle { color: var(--muted); }
 .locked .stepSub { color: #8E9198; }
 
-.stepAside { flex: none; padding-top: 12px; }
+.stepHead { display: flex; align-items: center; gap: 12px; }
+.stepText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.stepHead > :last-child:not(.stepText) { flex: none; }
 .smallBtn {
   align-self: flex-start;
   margin-top: 10px;

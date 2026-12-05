@@ -99,27 +99,23 @@ export function Home() {
                   {i < steps.length - 1 && <span className={s.connector} />}
                 </span>
                 <div className={s.stepBody}>
-                  <span className={s.stepTitle}>
-                    {r.steps[st.key].title}
-                    <span className="sr-only"> · {r.stateLabels[st.state]}</span>
-                  </span>
-                  <span className={s.stepSub}>{st.sub}</span>
+                  <div className={s.stepHead}>
+                    <div className={s.stepText}>
+                      <span className={s.stepTitle}>
+                        {r.steps[st.key].title}
+                        <span className="sr-only"> · {r.stateLabels[st.state]}</span>
+                      </span>
+                      <span className={s.stepSub}>{st.sub}</span>
+                    </div>
+                    {st.key === 'qr' && <RewardPill amount={50} earned={false} />}
+                    {st.key === 'firstPay' && <RewardPill amount={200} earned={false} />}
+                  </div>
                   {st.key === 'qr' && (
                     <button className={s.smallBtn} onClick={soon}>
                       {r.steps.qr.action}
                     </button>
                   )}
                 </div>
-                {st.key === 'qr' && (
-                  <div className={s.stepAside}>
-                    <RewardPill amount={50} earned={false} />
-                  </div>
-                )}
-                {st.key === 'firstPay' && (
-                  <div className={s.stepAside}>
-                    <RewardPill amount={200} earned={false} />
-                  </div>
-                )}
               </li>
             ))}
           </ol>
