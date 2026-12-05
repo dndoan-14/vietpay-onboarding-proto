@@ -96,3 +96,10 @@ export const User = (p: P) => (
 export const Archive = (p: P) => (
   <Svg {...p}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M10 14h4" /></Svg>
 );
+export const Share = (p: P) => (
+  <Svg {...p}><path d="M12 15V3M8 7l4-4 4 4" /><path d="M7 10H5a1 1 0 00-1 1v9a1 1 0 001 1h14a1 1 0 001-1v-9a1 1 0 00-1-1h-2" /></Svg>
+);
+export const PlusSquare = (p: P) => (
+  <Svg {...p}><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M12 8v8M8 12h8" /></Svg>
+);
+export const Close = (p: P) => <Svg {...p}><path d="M18 6L6 18M6 6l12 12" /></Svg>;

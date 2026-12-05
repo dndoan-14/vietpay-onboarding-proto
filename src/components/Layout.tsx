@@ -16,6 +16,8 @@ import { copy } from '../copy';
 import { historyIdx, recordEntry, type NavState } from '../lib/nav';
 import { DemoPanel } from './DemoPanel';
 import { LiveQr } from './LiveQr';
+import { InstallBanner } from './InstallBanner';
+import { shouldOfferInstall } from '../lib/install';
 import s from './Layout.module.css';
 
 /* ---------- contexts ---------- */
@@ -93,6 +95,7 @@ export function Layout({ renderRoutes }: { renderRoutes: (location: Location) =>
   const frame = useRef<HTMLDivElement>(null);
   const [overlay, setOverlay] = useState<HTMLDivElement | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
+  const [offerInstall, setOfferInstall] = useState(shouldOfferInstall);
 
   const [toast, setToast] = useState<ToastMsg | null>(null);
   const toastTimer = useRef<number | undefined>(undefined);
@@ -110,7 +113,8 @@ export function Layout({ renderRoutes }: { renderRoutes: (location: Location) =>
       <ToastCtx.Provider value={showToast}>
         <FrameCtx.Provider value={frameCtx}>
           <div className={s.page}>
-            <div className={s.frame} ref={frame}>
+            <div className={`${s.frame} ${offerInstall ? s.withBanner : ''}`} ref={frame}>
+              {offerInstall && <InstallBanner onDismiss={() => setOfferInstall(false)} />}
               <AnimatePresence initial={false} custom={dir}>
                 <motion.div
                   key={location.pathname}

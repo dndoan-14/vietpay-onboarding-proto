@@ -210,6 +210,16 @@ export const en: Copy = {
     tabs: { home: 'Home', bank: 'Bank', epos: 'ePOS · locked', more: 'More' },
   },
 
+  install: {
+    banner: 'Add to Home Screen for full screen',
+    dismiss: 'Dismiss',
+    title: 'Add to Home Screen',
+    intro: 'Open Vietpay like an app: full screen, no address bar.',
+    step1: "Tap the Share button in Safari's toolbar",
+    step2: 'Choose "Add to Home Screen", then tap Add',
+    done: 'Got it',
+  },
+
   demo: {
     title: 'Demo controls',
     reset: 'Reset demo',

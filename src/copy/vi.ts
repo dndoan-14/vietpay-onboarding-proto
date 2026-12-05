@@ -210,6 +210,16 @@ export const vi = {
     tabs: { home: 'Trang chủ', bank: 'Ngân hàng', epos: 'ePOS · khóa', more: 'Thêm' },
   },
 
+  install: {
+    banner: 'Thêm vào MH chính để mở toàn màn hình',
+    dismiss: 'Ẩn gợi ý',
+    title: 'Thêm vào Màn hình chính',
+    intro: 'Mở Vietpay như một ứng dụng, toàn màn hình, không có thanh địa chỉ.',
+    step1: 'Chạm nút Chia sẻ trên thanh công cụ của Safari',
+    step2: 'Chọn "Thêm vào MH chính", rồi chạm Thêm',
+    done: 'Đã hiểu',
+  },
+
   demo: {
     title: 'Demo controls',
     reset: 'Reset demo',

@@ -23,9 +23,12 @@
   isolation: isolate;
 }
 
+.frame { --banner-h: 0px; }
+.withBanner { --banner-h: 48px; }
+
 .pane {
   position: absolute;
-  inset: 0;
+  inset: var(--banner-h) 0 0 0;
   background: #fff;
   will-change: transform;
 }
@@ -40,7 +43,7 @@
 
 .toastWrap {
   position: absolute;
-  top: 14px;
+  top: calc(var(--banner-h) + 14px);
   left: 0;
   right: 0;
   z-index: 40;
@@ -99,6 +102,6 @@
     border-radius: 0;
     box-shadow: none;
   }
-  .toastWrap { top: calc(max(env(safe-area-inset-top), 8px) + 6px); }
+  .toastWrap { top: calc(var(--banner-h) + max(env(safe-area-inset-top), 8px) + 6px); }
   .panelSheet > * { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 }
